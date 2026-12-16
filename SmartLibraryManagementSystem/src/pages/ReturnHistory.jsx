@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import { API_BASE_URL } from "../config/api";
 
 const RENT_PER_DAY = 100;
 
@@ -61,7 +62,7 @@ function ReturnHistory() {
 
       let backendReturned = [];
       try {
-        const res = await fetch("http://localhost:8080/api/borrow");
+        const res = await fetch(`${API_BASE_URL}/api/borrow`);
         if (res.ok) {
           const data = await res.json();
           const list = Array.isArray(data) ? data : data?.content || [];

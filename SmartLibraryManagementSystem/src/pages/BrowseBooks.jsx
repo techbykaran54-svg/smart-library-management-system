@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import { API_BASE_URL } from "../config/api";
 
 const STORAGE_KEY = "books";
 const SYNC_EVENT = "library-books-updated";
@@ -174,7 +175,7 @@ function BrowseBooks() {
       let apiList = [];
 
       try {
-        const res = await fetch("http://localhost:8080/api/books");
+        const res = await fetch(`${API_BASE_URL}/api/books`);
         if (res.ok) {
           const data = await res.json();
           const rawList = Array.isArray(data)
@@ -235,7 +236,7 @@ function BrowseBooks() {
     };
 
     try {
-      await fetch("http://localhost:8080/api/borrow", {
+      await fetch(`${API_BASE_URL}/api/borrow`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(recordPayload),

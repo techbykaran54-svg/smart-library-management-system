@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import { API_BASE_URL } from "../config/api";
 
 const RENT_PER_DAY = 100;
 
@@ -64,7 +65,7 @@ function Reports() {
       let adminsCount = 0;
 
       try {
-        const borrowRes = await fetch("http://localhost:8080/api/borrow");
+        const borrowRes = await fetch(`${API_BASE_URL}/api/borrow`);
         if (borrowRes.ok) {
           const data = await borrowRes.json();
           apiRecords = extractList(data);
@@ -74,7 +75,7 @@ function Reports() {
       }
 
       try {
-        const booksRes = await fetch("http://localhost:8080/api/books");
+        const booksRes = await fetch(`${API_BASE_URL}/api/books`);
         if (booksRes.ok) {
           const data = await booksRes.json();
           const list = extractList(data);
@@ -88,8 +89,8 @@ function Reports() {
 
       // Fetch user, student, and admin counts from backend endpoints
       const userEndpoints = [
-        "http://localhost:8080/api/users",
-        "http://localhost:8080/api/students",
+        `${API_BASE_URL}/api/users`,
+        `${API_BASE_URL}/api/students`,
       ];
 
       for (const endpoint of userEndpoints) {

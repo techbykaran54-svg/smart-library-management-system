@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import { API_BASE_URL } from "../config/api";
 
 const RENT_PER_DAY = 100;
 
@@ -88,7 +89,7 @@ function MyBorrowedBooks() {
           ? `studentId=${encodeURIComponent(user.id)}`
           : `email=${encodeURIComponent(user.email || "")}`;
 
-        const res = await fetch(`http://localhost:8080/api/borrow?${query}`);
+        const res = await fetch(`${API_BASE_URL}/api/borrow?${query}`);
         if (res.ok) {
           const data = await res.json();
           const list = Array.isArray(data) ? data : data?.content || [];
@@ -142,7 +143,7 @@ function MyBorrowedBooks() {
     const todayStr = new Date().toISOString().split("T")[0];
 
     try {
-      await fetch(`http://localhost:8080/api/borrow/${id}/return`, {
+      await fetch(`${API_BASE_URL}/api/borrow/${id}/return`, {
         method: "PUT",
       });
     } catch {

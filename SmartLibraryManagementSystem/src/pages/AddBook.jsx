@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import { API_BASE_URL } from "../config/api";
 
 const STORAGE_KEY = "books";
 const DEFAULT_RENT_PER_DAY = 100;
@@ -49,7 +50,7 @@ function AdminBooksWithImage() {
       let apiList = [];
 
       try {
-        const res = await fetch("http://localhost:8080/api/books");
+        const res = await fetch(`${API_BASE_URL}/api/books`);
         if (res.ok) {
           const data = await res.json();
           apiList = Array.isArray(data) ? data : data?.content || [];
@@ -111,7 +112,7 @@ function AdminBooksWithImage() {
     };
 
     try {
-      const res = await fetch("http://localhost:8080/api/books", {
+      const res = await fetch(`${API_BASE_URL}/api/books`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newBook),

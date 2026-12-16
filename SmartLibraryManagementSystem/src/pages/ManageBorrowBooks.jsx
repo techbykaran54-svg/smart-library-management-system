@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import { API_BASE_URL } from "../config/api";
 
 const RENT_PER_DAY = 100;
 
@@ -76,7 +77,7 @@ function ManageBorrowBooks() {
       let backendBooks = [];
 
       try {
-        const res = await fetch("http://localhost:8080/api/books");
+        const res = await fetch(`${API_BASE_URL}/api/books`);
         if (res.ok) {
           const data = await res.json();
           backendBooks = Array.isArray(data) ? data : data?.content || [];
@@ -138,7 +139,7 @@ function ManageBorrowBooks() {
     };
 
     try {
-      await fetch("http://localhost:8080/api/borrow", {
+      await fetch(`${API_BASE_URL}/api/borrow`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(recordPayload),

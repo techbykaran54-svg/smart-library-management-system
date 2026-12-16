@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
+import { API_BASE_URL } from "../config/api";
 
-const API_BASE = "http://localhost:8080/api/books";
+const API_BASE = `${API_BASE_URL}/api/books`;
 const STORAGE_KEY = "books";
 const SYNC_EVENT = "library-books-updated";
 const DEFAULT_RENT = 100;

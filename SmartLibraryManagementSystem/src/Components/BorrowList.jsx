@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config/api";
 
 export default function BorrowList() {
   const [records, setRecords] = useState([]);
@@ -6,7 +7,7 @@ export default function BorrowList() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/borrow")
+    fetch(`${API_BASE_URL}/api/borrow`)
       .then((res) => {
         if (!res.ok) {
           throw new Error("Data load nahi ho paya");
