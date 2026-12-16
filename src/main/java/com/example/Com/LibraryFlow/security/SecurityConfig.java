@@ -38,7 +38,7 @@ public class SecurityConfig {
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
                 "http://localhost:5174",
-                "https://visionary-daifuku-5ab975.netlify.app"
+                "https://smart-library-management-system-hh3-zeta.vercel.app/"
         ));
         config.setAllowedMethods(List.of(
                 "GET", "POST", "PUT", "DELETE", "OPTIONS"
