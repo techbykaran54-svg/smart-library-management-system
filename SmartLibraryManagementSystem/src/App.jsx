@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
+import Navbar from "./Components/Navbar";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -11,7 +11,7 @@ import ReturnBooks from "./pages/ReturnHistory";
 import MyBorrowedBooks from "./pages/MyBorrowedBooks";
 import Reservations from "./pages/Reservations";
 import ManageStudents from "./pages/ManageStudents";
-import BorrowList from "./components/BorrowList";
+import BorrowList from "./Components/BorrowList";
 import Profile from "./pages/Profile";
 import Reports from "./pages/Reports";
 import ManageBorrowBooks from "./pages/ManageBorrowBooks";
